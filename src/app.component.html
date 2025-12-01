@@ -1,0 +1,267 @@
+<!-- Main Container with Language Direction -->
+<div [dir]="translationService.direction()" class="font-['Tajawal']">
+
+  <!-- Settings Modal -->
+  @if (isSettingsOpen()) {
+    <div class="fixed inset-0 bg-black/70 backdrop-blur-md z-50 flex items-center justify-center modal-fade-in" (click)="toggleSettings()">
+      <div class="bg-red-900 border-2 border-yellow-500/50 rounded-2xl shadow-2xl p-6 w-full max-w-sm mx-4" (click)="$event.stopPropagation()">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-bold text-yellow-400">{{ t('settings') }}</h2>
+          <button (click)="toggleSettings()" class="text-yellow-300 hover:text-white transition-colors p-1 rounded-full hover:bg-yellow-500/20">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-6 h-6"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" /></svg>
+          </button>
+        </div>
+        <div class="space-y-4">
+          <h3 class="text-lg font-semibold text-yellow-200 border-b border-yellow-600/30 pb-2">{{ t('language') }}</h3>
+          <div class="flex space-x-2 rtl:space-x-reverse">
+            <button (click)="changeLanguage('en')" class="flex-1 p-3 rounded-lg transition-all duration-200 text-lg active:scale-95" [class.bg-yellow-500]="translationService.currentLang() === 'en'" [class.text-red-900]="translationService.currentLang() === 'en'" [class.bg-red-800]="translationService.currentLang() !== 'en'" [class.text-yellow-200]="translationService.currentLang() !== 'en'" [class.hover:bg-red-700]="translationService.currentLang() !== 'en'">
+              English
+            </button>
+            <button (click)="changeLanguage('ar')" class="flex-1 p-3 rounded-lg transition-all duration-200 text-lg active:scale-95" [class.bg-yellow-500]="translationService.currentLang() === 'ar'" [class.text-red-900]="translationService.currentLang() === 'ar'" [class.bg-red-800]="translationService.currentLang() !== 'ar'" [class.text-yellow-200]="translationService.currentLang() !== 'ar'" [class.hover:bg-red-700]="translationService.currentLang() !== 'ar'">
+              العربية
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Main App Layout -->
+  <div class="flex flex-col h-screen bg-red-950 text-white">
+    <!-- Header -->
+    <header class="bg-red-900/50 backdrop-blur-sm shadow-lg p-3 flex-shrink-0 border-b-2 border-yellow-500/50 z-10">
+      <div class="flex items-center justify-between max-w-7xl mx-auto px-2">
+        <div class="flex items-center gap-4">
+          @if (activeMode() !== 'chat') {
+            <button (click)="goBackToChat()" class="text-yellow-300 hover:text-white transition-colors p-1 rounded-full hover:bg-yellow-500/20">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-6 h-6 rtl:hidden"><path fill-rule="evenodd" d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z" clip-rule="evenodd" /></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-6 h-6 ltr:hidden"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.28a.75.75 0 1 1 1.04-1.06l5.5 5.25a.75.75 0 0 1 0 1.06l-5.5 5.25a.75.75 0 1 1-1.04-1.06l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd" /></svg>
+            </button>
+          }
+          <h1 class="text-xl font-bold text-yellow-400">
+            {{ t('zahabi_ai') }}
+          </h1>
+        </div>
+        <button (click)="toggleSettings()" class="text-yellow-300 hover:text-white transition-transform duration-300 ease-in-out hover:rotate-45 p-1 rounded-full hover:bg-yellow-500/20">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-6 h-6"><path fill-rule="evenodd" d="M11.49 3.17a.75.75 0 0 1 1.02.63V4a1 1 0 0 0 1 1h.382a.75.75 0 0 1 .63 1.02l-.5 1.732a1 1 0 0 0 .16.903l.8 1.11a.75.75 0 0 1 0 .868l-.8 1.11a1 1 0 0 0-.16.903l.5 1.732a.75.75 0 0 1-1.02.63H12.5a1 1 0 0 0-1 1v.192a.75.75 0 0 1-1.02.63l-1.732-.5a1 1 0 0 0-.903.16l-1.11.8a.75.75 0 0 1-.868 0l-1.11-.8a1 1 0 0 0-.903-.16l-1.732.5a.75.75 0 0 1-1.02-.63V16a1 1 0 0 0-1-1h-.382a.75.75 0 0 1-.63-1.02l.5-1.732a1 1 0 0 0-.16-.903l-.8-1.11a.75.75 0 0 1 0-.868l.8-1.11a1 1 0 0 0 .16-.903l-.5-1.732a.75.75 0 0 1 1.02-.63H7.5a1 1 0 0 0 1-1V4a.75.75 0 0 1 1.02-.63l1.732.5a1 1 0 0 0 .903-.16l1.11-.8a.75.75 0 0 1 .868 0l1.11.8a1 1 0 0 0 .903.16l1.732-.5ZM10 12.25a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Z" clip-rule="evenodd" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow p-4 overflow-y-auto">
+      @switch (activeMode()) {
+        @case ('chat') {
+          <div #chatContainer class="h-full overflow-y-auto space-y-6 flex flex-col">
+            <div class="flex-grow space-y-6">
+              @for (message of messages(); track message.id) {
+                <div class="flex message-fade-in" [class.justify-end]="message.role === 'user'" [class.justify-start]="message.role === 'ai'">
+                  <div class="max-w-xl lg:max-w-2xl px-5 py-3 rounded-2xl relative shadow-md" [class.bg-yellow-500]="message.role === 'user'" [class.text-red-900]="message.role === 'user'" [class.bg-red-800]="message.role === 'ai'" [class.rounded-br-none]="message.role === 'user'" [class.rounded-bl-none]="message.role === 'ai'">
+                    @if (message.role === 'ai') {
+                      <div class="flex items-center justify-between mb-1">
+                          <p class="font-bold text-yellow-400">{{ t('zahabi_ai') }}</p>
+                           <button (click)="speak(message)" class="text-yellow-300/70 hover:text-yellow-100 transition-colors p-1 rounded-full hover:bg-yellow-500/20" [attr.aria-label]="t('speak_button_aria')">
+                              @if (speakingMessageId() === message.id) {
+                                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-6 h-6 text-yellow-300 animate-pulse"><path d="M5.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75A.75.75 0 0 0 7.25 3h-1.5ZM12.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75a.75.75 0 0 0-.75-.75h-1.5Z" /></svg>
+                              } @else {
+                                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-6 h-6"><path d="M8.106 4.33a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.8 10 8.106 5.39a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" /><path d="M4.106 4.33a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L7.8 10 4.106 5.39a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" /></svg>
+                              }
+                           </button>
+                      </div>
+                    }
+                    <p class="whitespace-pre-wrap">{{ message.text }}</p>
+                  </div>
+                </div>
+              }
+              @if (isChatLoading()) {
+                <div class="flex justify-start message-fade-in">
+                  <div class="max-w-lg px-5 py-3 rounded-2xl bg-red-800 rounded-bl-none flex items-center space-x-2" dir="ltr">
+                    <span class="font-bold text-yellow-400">{{ t('zahabi_ai') }}</span>
+                    <div class="flex items-center justify-center space-x-1">
+                      <div class="w-2 h-2 bg-yellow-400 rounded-full animate-pulse [animation-delay:-0.3s]"></div>
+                      <div class="w-2 h-2 bg-yellow-400 rounded-full animate-pulse [animation-delay:-0.15s]"></div>
+                      <div class="w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></div>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+            
+            @if (chatError()) {
+              <div class="flex justify-center p-4">
+                <div class="bg-red-500/80 border border-red-400 text-white px-4 py-3 rounded-lg relative text-center">
+                  <strong class="font-bold">{{ t('error') }}</strong>
+                  <span class="block sm:inline">{{ chatError() }}</span>
+                </div>
+              </div>
+            }
+
+            <footer class="flex-shrink-0 pt-4 bg-red-950 sticky bottom-0">
+               <!-- Features Menu -->
+                @if (isFeaturesMenuOpen()) {
+                    <div class="absolute bottom-20 left-4 right-4 z-20">
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 bg-red-800/80 backdrop-blur-md border border-yellow-500/30 p-3 rounded-xl shadow-lg">
+                            <button (click)="selectFeature('summarize')" class="flex flex-col items-center justify-center p-3 rounded-lg hover:bg-yellow-500/20 transition-all duration-200 space-y-1 group active:scale-95">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-8 h-8 text-yellow-400 transition-transform group-hover:scale-110"><path d="M10 3a.75.75 0 0 1 .75.75v1.5h1.5a.75.75 0 0 1 0 1.5h-1.5v1.5a.75.75 0 0 1-1.5 0v-1.5h-1.5a.75.75 0 0 1 0-1.5h1.5v-1.5A.75.75 0 0 1 10 3ZM8.5 6.5a.75.75 0 0 0-1.5 0v1.5h-1.5a.75.75 0 0 0 0 1.5h1.5v1.5a.75.75 0 0 0 1.5 0v-1.5h1.5a.75.75 0 0 0 0-1.5h-1.5v-1.5Z" /><path fill-rule="evenodd" d="M2 5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5Zm3-1a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H5Z" clip-rule="evenodd" /></svg>
+                                <span class="text-sm font-medium text-yellow-200">{{ t('summarize') }}</span>
+                            </button>
+                             <button (click)="selectFeature('image')" class="flex flex-col items-center justify-center p-3 rounded-lg hover:bg-yellow-500/20 transition-all duration-200 space-y-1 group active:scale-95">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-8 h-8 text-yellow-400 transition-transform group-hover:scale-110"><path fill-rule="evenodd" d="M1 5.25A2.25 2.25 0 0 1 3.25 3h13.5A2.25 2.25 0 0 1 19 5.25v9.5A2.25 2.25 0 0 1 16.75 17H3.25A2.25 2.25 0 0 1 1 14.75v-9.5Zm1.5 0a.75.75 0 0 1 .75-.75h13.5a.75.75 0 0 1 .75.75v9.5a.75.75 0 0 1-.75.75H3.25a.75.75 0 0 1-.75-.75v-9.5Z" clip-rule="evenodd" /><path fill-rule="evenodd" d="M5.152 9.42a.75.75 0 0 1 1.036-.064l2.122 1.63 2.96-2.96a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1-1.06 1.06l-3.72-3.72-2.96 2.96a.75.75 0 0 1-1.036.064l-2.122-1.63-1.68 1.68a.75.75 0 0 1-1.06-1.06l2.158-2.158Z" clip-rule="evenodd" /></svg>
+                                <span class="text-sm font-medium text-yellow-200">{{ t('image_generation') }}</span>
+                            </button>
+                            <button (click)="selectFeature('document')" class="flex flex-col items-center justify-center p-3 rounded-lg hover:bg-yellow-500/20 transition-all duration-200 space-y-1 group active:scale-95">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-8 h-8 text-yellow-400 transition-transform group-hover:scale-110"><path fill-rule="evenodd" d="M4.25 2A2.25 2.25 0 0 0 2 4.25v11.5A2.25 2.25 0 0 0 4.25 18h11.5A2.25 2.25 0 0 0 18 15.75V4.25A2.25 2.25 0 0 0 15.75 2H4.25ZM3.5 4.25a.75.75 0 0 1 .75-.75h11.5a.75.75 0 0 1 .75.75v11.5a.75.75 0 0 1-.75.75H4.25a.75.75 0 0 1-.75-.75V4.25ZM6 6.75A.75.75 0 0 1 6.75 6h6.5a.75.75 0 0 1 0 1.5h-6.5A.75.75 0 0 1 6 6.75Zm.75 2.5a.75.75 0 0 0 0 1.5h4.5a.75.75 0 0 0 0-1.5h-4.5Z" clip-rule="evenodd" /></svg>
+                                <span class="text-sm font-medium text-yellow-200">{{ t('document_analysis') }}</span>
+                            </button>
+                             <button (click)="selectFeature('code')" class="flex flex-col items-center justify-center p-3 rounded-lg hover:bg-yellow-500/20 transition-all duration-200 space-y-1 group active:scale-95">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-8 h-8 text-yellow-400 transition-transform group-hover:scale-110"><path fill-rule="evenodd" d="M6.28 5.22a.75.75 0 0 1 0 1.06L2.56 10l3.72 3.72a.75.75 0 0 1-1.06 1.06L.97 10.53a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0Zm7.44 0a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06L14.78 14.78a.75.75 0 0 1-1.06-1.06L17.44 10l-3.72-3.72a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" /></svg>
+                                <span class="text-sm font-medium text-yellow-200">{{ t('code_helper') }}</span>
+                            </button>
+                        </div>
+                    </div>
+                }
+              <form (ngSubmit)="sendMessage()" class="flex items-center space-x-3 rtl:space-x-reverse relative">
+                <button type="button" (click)="toggleFeaturesMenu()" class="p-3 rounded-full text-yellow-300 bg-red-800/80 hover:bg-red-700 transition-all duration-200 active:scale-90">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-6 h-6"><path d="M10 3.75a.75.75 0 0 1 .75.75v4.5h4.5a.75.75 0 0 1 0 1.5h-4.5v4.5a.75.75 0 0 1-1.5 0v-4.5h-4.5a.75.75 0 0 1 0-1.5h4.5v-4.5a.75.75 0 0 1 .75-.75Z" /></svg>
+                </button>
+                <input type="text" [(ngModel)]="userInput" name="userInput" [placeholder]="t('chat_placeholder')" [disabled]="isChatLoading()" class="flex-grow p-3 bg-red-800/80 border border-yellow-600/50 rounded-full focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition-all text-white placeholder-gray-400" (keyup.enter)="sendMessage()">
+                <button type="submit" [disabled]="!userInput().trim() || isChatLoading()" class="p-3 rounded-full text-red-900 transition-all duration-200 active:scale-95" [class.bg-yellow-500]="!!userInput().trim() && !isChatLoading()" [class.hover:bg-yellow-400]="!!userInput().trim() && !isChatLoading()" [class.bg-yellow-500/30]="!userInput().trim() || isChatLoading()" [class.cursor-not-allowed]="!userInput().trim() || isChatLoading()">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 transform rtl:rotate-180 -rotate-90">
+                    <path d="M3.478 2.404a.75.75 0 0 0-.926.941l2.432 7.905H13.5a.75.75 0 0 1 0 1.5H4.984l-2.432 7.905a.75.75 0 0 0 .926.94 60.519 60.519 0 0 0 18.445-8.986.75.75 0 0 0 0-1.218A60.517 60.517 0 0 0 3.478 2.404Z" />
+                  </svg>
+                </button>
+              </form>
+            </footer>
+          </div>
+        }
+        @case ('summarize') {
+          <div class="flex flex-col h-full max-w-4xl mx-auto">
+            <h2 class="text-2xl font-bold text-yellow-400 mb-4 text-center">{{ t('summarize_title') }}</h2>
+            <div class="flex-grow grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="flex flex-col">
+                <label for="summarize-input" class="mb-2 font-semibold text-yellow-200">{{ t('original_text') }}</label>
+                <textarea id="summarize-input" [(ngModel)]="summarizeInput" [disabled]="isSummarizing()" [placeholder]="t('summarize_placeholder')" class="flex-grow p-3 bg-red-800/80 border border-yellow-600/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white placeholder-gray-400 resize-none transition-colors focus:bg-red-800"></textarea>
+              </div>
+              <div class="flex flex-col">
+                <label for="summarize-output" class="mb-2 font-semibold text-yellow-200">{{ t('summary_result') }}</label>
+                <div class="flex-grow p-3 bg-red-800/50 border border-yellow-700/30 rounded-lg whitespace-pre-wrap overflow-y-auto">
+                  {{ summarizeResult() }}
+                  @if(isSummarizing()) {
+                    <div class="flex items-center justify-center h-full">
+                      <div class="w-8 h-8 border-4 border-yellow-400 border-t-transparent rounded-full animate-spin"></div>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+            @if (summarizeError()) {
+              <div class="bg-red-500/80 text-white px-4 py-2 rounded-md text-center mt-4">
+                <strong class="font-bold">{{ t('error') }}</strong> {{ summarizeError() }}
+              </div>
+            }
+            <div class="flex-shrink-0 pt-4">
+              <button (click)="summarize()" [disabled]="!summarizeInput().trim() || isSummarizing()" class="w-full p-3 rounded-lg text-red-900 font-bold text-lg transition-all duration-200 active:scale-98" [class.bg-yellow-500]="!!summarizeInput().trim() && !isSummarizing()" [class.hover:bg-yellow-400]="!!summarizeInput().trim() && !isSummarizing()" [class.bg-yellow-500/30]="!summarizeInput().trim() || isSummarizing()" [class.cursor-not-allowed]="!summarizeInput().trim() || isSummarizing()">
+                {{ isSummarizing() ? t('summarizing_button_loading') : t('summarize_button') }}
+              </button>
+            </div>
+          </div>
+        }
+        @case ('image') {
+          <div class="flex flex-col h-full max-w-4xl mx-auto">
+            <h2 class="text-2xl font-bold text-yellow-400 mb-4 text-center">{{ t('image_generation_title') }}</h2>
+            <div class="flex-grow flex items-center justify-center bg-red-900/50 border-2 border-dashed border-yellow-600/50 rounded-lg">
+              @if (isGeneratingImage()) {
+                <div class="text-center">
+                  <div class="w-12 h-12 border-4 border-yellow-400 border-t-transparent rounded-full animate-spin mx-auto"></div>
+                  <p class="mt-4 text-yellow-200">{{ t('image_generating_message') }}</p>
+                </div>
+              } @else if (generatedImageUrl()) {
+                <img [src]="generatedImageUrl()" alt="Generated Image" class="max-h-full max-w-full object-contain rounded-md"/>
+              } @else {
+                <div class="text-center text-yellow-300/70">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-24 h-24 mx-auto" viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.75a3 3 0 0 0-3 3v10.5a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V6.75a3 3 0 0 0-3-3h-15Zm4.125 3.375a.75.75 0 0 1 .75 0l2.625 2.625a.75.75 0 0 0 1.06 0l3.375-3.375a.75.75 0 1 1 1.06 1.06l-3.375 3.375a.75.75 0 0 0 0 1.06l2.625 2.625a.75.75 0 1 1-1.06 1.06l-2.625-2.625a.75.75 0 0 0-1.06 0l-3.375 3.375a.75.75 0 1 1-1.06-1.06l3.375-3.375a.75.75 0 0 0 0-1.06L8.625 8.188a.75.75 0 0 1 0-1.063Z"/></svg>
+                  <p class="mt-2">{{ t('image_placeholder') }}</p>
+                </div>
+              }
+            </div>
+            @if (imageError()) {
+              <div class="bg-red-500/80 text-white px-4 py-2 rounded-md text-center mt-4">
+                <strong class="font-bold">{{ t('error') }}</strong> {{ imageError() }}
+              </div>
+            }
+            <div class="flex-shrink-0 pt-4">
+              <form (ngSubmit)="createImage()" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <input type="text" [(ngModel)]="imagePrompt" name="imagePrompt" [placeholder]="t('image_prompt_placeholder')" [disabled]="isGeneratingImage()" class="flex-grow p-3 bg-red-800/80 border border-yellow-600/50 rounded-full focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white placeholder-gray-400 transition-colors focus:bg-red-800">
+                <button type="submit" [disabled]="!imagePrompt().trim() || isGeneratingImage()" class="p-3 rounded-full text-red-900 transition-all duration-200 active:scale-95" [class.bg-yellow-500]="!!imagePrompt().trim() && !isGeneratingImage()" [class.hover:bg-yellow-400]="!!imagePrompt().trim() && !isGeneratingImage()" [class.bg-yellow-500/30]="!imagePrompt().trim() || isGeneratingImage()" [class.cursor-not-allowed]="!imagePrompt().trim() || isGeneratingImage()">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-6 h-6"><path d="m14.121 7.265-5.266 5.267a.75.75 0 0 1-1.06 0L4.379 9.117a.75.75 0 0 1 1.06-1.06l2.915 2.914 4.735-4.735a.75.75 0 0 1 1.06 1.06Z" /></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        }
+        @case ('document') {
+          <div class="flex flex-col h-full max-w-4xl mx-auto">
+            <h2 class="text-2xl font-bold text-yellow-400 mb-4 text-center">{{ t('document_analysis_title') }}</h2>
+            <div class="flex-grow flex flex-col space-y-4">
+              <textarea [(ngModel)]="documentInput" [disabled]="isAnalyzingDocument()" [placeholder]="t('document_content_placeholder')" class="h-1/2 p-3 bg-red-800/80 border border-yellow-600/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white placeholder-gray-400 resize-none transition-colors focus:bg-red-800"></textarea>
+              <div class="flex-grow p-3 bg-red-800/50 border border-yellow-700/30 rounded-lg whitespace-pre-wrap overflow-y-auto">
+                {{ documentAnswer() }}
+                @if(isAnalyzingDocument()) {
+                  <div class="flex items-center justify-center h-full">
+                    <div class="w-8 h-8 border-4 border-yellow-400 border-t-transparent rounded-full animate-spin"></div>
+                  </div>
+                }
+              </div>
+            </div>
+            @if (documentError()) {
+              <div class="bg-red-500/80 text-white px-4 py-2 rounded-md text-center mt-4">
+                <strong class="font-bold">{{ t('error') }}</strong> {{ documentError() }}
+              </div>
+            }
+            <div class="flex-shrink-0 pt-4">
+              <form (ngSubmit)="analyzeDocument()" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <input type="text" [(ngModel)]="documentQuestion" name="documentQuestion" [placeholder]="t('document_question_placeholder')" [disabled]="isAnalyzingDocument() || !documentInput()" class="flex-grow p-3 bg-red-800/80 border border-yellow-600/50 rounded-full focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white placeholder-gray-400 transition-colors focus:bg-red-800">
+                <button type="submit" [disabled]="!documentQuestion().trim() || !documentInput().trim() || isAnalyzingDocument()" class="p-3 rounded-full text-red-900 transition-all duration-200 active:scale-95" [class.bg-yellow-500]="!!documentQuestion().trim() && !!documentInput().trim() && !isAnalyzingDocument()" [class.hover:bg-yellow-400]="!!documentQuestion().trim() && !!documentInput().trim() && !isAnalyzingDocument()" [class.bg-yellow-500/30]="!documentQuestion().trim() || !documentInput().trim() || isAnalyzingDocument()" [class.cursor-not-allowed]="!documentQuestion().trim() || !documentInput().trim() || isAnalyzingDocument()">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-6 h-6"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z" clip-rule="evenodd" /></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        }
+        @case ('code') {
+          <div class="flex flex-col h-full max-w-4xl mx-auto">
+            <h2 class="text-2xl font-bold text-yellow-400 mb-4 text-center">{{ t('code_helper_title') }}</h2>
+            <div class="flex-grow grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="flex flex-col">
+                <label for="code-input" class="mb-2 font-semibold text-yellow-200">{{ t('code_input_label') }}</label>
+                <textarea id="code-input" [(ngModel)]="codeInput" [disabled]="isGeneratingCode()" [placeholder]="t('code_input_placeholder')" class="font-mono text-sm flex-grow p-3 bg-red-800/80 border border-yellow-600/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white placeholder-gray-400 resize-none transition-colors focus:bg-red-800"></textarea>
+              </div>
+              <div class="flex flex-col">
+                <label class="mb-2 font-semibold text-yellow-200">{{ t('code_result_label') }}</label>
+                <div class="font-mono text-sm flex-grow p-3 bg-black/50 border border-yellow-700/30 rounded-lg whitespace-pre-wrap overflow-y-auto">
+                  @if(isGeneratingCode()) {
+                    <div class="flex items-center justify-center h-full">
+                      <div class="w-8 h-8 border-4 border-yellow-400 border-t-transparent rounded-full animate-spin"></div>
+                    </div>
+                  } @else {
+                    <div [innerHTML]="codeResult()"></div>
+                  }
+                </div>
+              </div>
+            </div>
+            @if (codeError()) {
+              <div class="bg-red-500/80 text-white px-4 py-2 rounded-md text-center mt-4">
+                <strong class="font-bold">{{ t('error') }}</strong> {{ codeError() }}
+              </div>
+            }
+            <div class="flex-shrink-0 pt-4">
+              <button (click)="processCode()" [disabled]="!codeInput().trim() || isGeneratingCode()" class="w-full p-3 rounded-lg text-red-900 font-bold text-lg transition-all duration-200 active:scale-98" [class.bg-yellow-500]="!!codeInput().trim() && !isGeneratingCode()" [class.hover:bg-yellow-400]="!!codeInput().trim() && !isGeneratingCode()" [class.bg-yellow-500/30]="!codeInput().trim() || isGeneratingCode()" [class.cursor-not-allowed]="!codeInput().trim() || isGeneratingCode()">
+                {{ isGeneratingCode() ? t('code_button_loading') : t('code_button') }}
+              </button>
+            </div>
+          </div>
+        }
+      }
+    </main>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+{
+  "zahabi_ai": "Zahabi AI",
+  "initial_greeting": "Welcome to Zahabi AI. Select a service from the menu or start chatting.",
+  "chat_placeholder": "Type your message here...",
+  "settings": "Settings",
+  "language": "Language",
+  "error": "Error!",
+  "error_chat": "An error occurred while communicating with the server. Please try again.",
+  "error_summarize": "Failed to summarize text. Please try again.",
+  "error_image": "Failed to generate image. Please try again.",
+  "error_document": "Failed to analyze document. Please try again.",
+  "error_code": "Failed to process code. Please try again.",
+  "speak_button_aria": "Speak text",
+
+  "summarize": "Summarize",
+  "image_generation": "Image",
+  "document_analysis": "Document",
+  "code_helper": "Code",
+  
+  "summarize_title": "Text Summarization",
+  "original_text": "Original Text",
+  "summary_result": "Summary",
+  "summarize_placeholder": "Paste the text here...",
+  "summarize_button": "Summarize Now",
+  "summarizing_button_loading": "Summarizing...",
+
+  "image_generation_title": "Image Generation",
+  "image_generating_message": "Generating image... this may take a moment.",
+  "image_placeholder": "Generated image will appear here",
+  "image_prompt_placeholder": "Describe the scene you want to create...",
+  
+  "document_analysis_title": "Document Analysis",
+  "document_content_placeholder": "Paste the document content here...",
+  "document_question_placeholder": "Ask a question about the document...",
+
+  "code_helper_title": "Code Helper",
+  "code_input_label": "Your request or code to review",
+  "code_result_label": "Result",
+  "code_input_placeholder": "e.g., Write a Python function to sort a list...",
+  "code_button": "Execute",
+  "code_button_loading": "Processing..."
+}

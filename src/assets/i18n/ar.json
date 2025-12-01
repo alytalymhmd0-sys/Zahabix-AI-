@@ -1,0 +1,42 @@
+{
+  "zahabi_ai": "الذكاء الاصطناعي الذهبي",
+  "initial_greeting": "أهلاً بك في Zahabi AI. اختر خدمة من القائمة أو ابدأ المحادثة.",
+  "chat_placeholder": "اكتب رسالتك هنا...",
+  "settings": "الإعدادات",
+  "language": "اللغة",
+  "error": "خطأ!",
+  "error_chat": "حدث خطأ أثناء التواصل مع الخادم. يرجى المحاولة مرة أخرى.",
+  "error_summarize": "فشل تلخيص النص. يرجى المحاولة مرة أخرى.",
+  "error_image": "فشل توليد الصورة. يرجى المحاولة مرة أخرى.",
+  "error_document": "فشل تحليل المستند. يرجى المحاولة مرة أخرى.",
+  "error_code": "فشلت معالجة الكود. يرجى المحاولة مرة أخرى.",
+  "speak_button_aria": "قراءة النص",
+
+  "summarize": "تلخيص",
+  "image_generation": "صور",
+  "document_analysis": "مستند",
+  "code_helper": "أكواد",
+
+  "summarize_title": "تلخيص النصوص",
+  "original_text": "النص الأصلي",
+  "summary_result": "الملخص",
+  "summarize_placeholder": "الصق النص هنا...",
+  "summarize_button": "لخّص الآن",
+  "summarizing_button_loading": "جاري التلخيص...",
+
+  "image_generation_title": "توليد الصور",
+  "image_generating_message": "جاري توليد الصورة... قد يستغرق هذا بعض الوقت.",
+  "image_placeholder": "ستظهر الصورة المولّدة هنا",
+  "image_prompt_placeholder": "صف المشهد الذي تريد رسمه...",
+
+  "document_analysis_title": "تحليل المستندات",
+  "document_content_placeholder": "الصق محتوى المستند هنا...",
+  "document_question_placeholder": "اطرح سؤالاً حول المستند...",
+  
+  "code_helper_title": "مساعد الأكواد",
+  "code_input_label": "طلبك أو الكود للمراجعة",
+  "code_result_label": "النتيجة",
+  "code_input_placeholder": "مثال: اكتب دالة بلغة Python لفرز قائمة...",
+  "code_button": "نفّذ",
+  "code_button_loading": "جاري المعالجة..."
+}

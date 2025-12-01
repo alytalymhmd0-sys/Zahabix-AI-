@@ -1,0 +1,5 @@
+{
+  "name": "Zahabi AI - الذكاء الاصطناعي الذهبي",
+  "description": "A full-featured AI application using specialized models for all functions. Features include chat, summarization, image generation, and a high-quality, human-like Text-to-Speech service. Multi-language support (AR/EN) is included.",
+  "requestFramePermissions": []
+}
